@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Freshly prepared Ghanaian meals, tasty snacks and refreshing drinks from Euly's Kitchen.">
+  <title>Euly's Kitchen | Delicious Food & Drinks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Euly's <span>Kitchen</span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="kitchen.html">Our Menu</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="cart-btn" type="button" data-cart-open aria-label="Open shopping cart">Cart <span class="badge" data-cart-count>0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Freshly prepared · Made with love</p>
+          <h1>Good food.<br><span class="accent-text">Great taste.</span></h1>
+          <p class="lead">Enjoy delicious Ghanaian meals and refreshing drinks, prepared with care and served with love.</p>
+          <div class="hero-actions">
+            <a href="kitchen.html" class="btn">Explore our menu</a>
+            <a href="#featured" class="btn btn-ghost">Popular choices</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A selection of food and drinks">
+          <div class="hero-photo hero-photo-main"><img src="Ghanaian Jollof.jpeg" alt="Ghanaian jollof rice"></div>
+          <div class="hero-photo hero-photo-small"><img src="Mango smoothie.jpeg" alt="Mango smoothie"></div>
+          <span class="hero-stamp">Fresh<br>& tasty</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks">
+      <div class="container perks-grid">
+        <div><strong>Freshly prepared</strong><span>Made with care for every order</span></div>
+        <div><strong>Food & drinks</strong><span>Something tasty for everyone</span></div>
+        <div><strong>Made with love</strong><span>Great flavour in every serving</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Customer favourites</p><h2>Popular on our menu</h2></div><a href="kitchen.html" class="link">View full menu →</a></div>
+        <div class="grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head"><div><p class="eyebrow">Find what you love</p><h2>Browse our menu</h2></div></div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <p class="eyebrow">Our story</p>
+        <h2>About Euly's Kitchen</h2>
+        <p>Euly's Kitchen started during one of my vacations when I was home and had quite a lot of free time. Knowing how well I could cook, I decided to turn that skill into an opportunity. What began as a small way to earn some extra money gradually grew into a business. I took a chance on myself, put my cooking skills to work, and started Euly's Kitchen. Today, I am grateful for that decision and excited to share the food I love with you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> Euly's Kitchen. All rights reserved.</p></div></footer>
+
+  <div class="overlay" data-cart-close></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-head"><h2>Your cart</h2><button class="icon-btn" type="button" data-cart-close aria-label="Close cart">✕</button></div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-foot"><div class="cart-total"><span>Total</span><strong id="cart-total">GH₵0.00</strong></div><button class="btn btn-block" type="button" data-checkout>Continue to order</button><p class="checkout-note">Your order is not submitted online yet. Contact the kitchen to confirm your order.</p></div>
+  </aside>
+
+  <script src="products.js"></script>
+  <script src="home.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>
