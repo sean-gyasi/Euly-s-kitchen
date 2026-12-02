@@ -1,16 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
-const featured = document.getElementById("featured-grid");
-featured.innerHTML = PRODUCTS.filter(p => p.featured).slice(0, 
-4).map(productCard).join("");
-const cats = document.getElementById("category-grid");
-cats.innerHTML = CATEGORIES.map(cat => {
-const sample = PRODUCTS.find(p => p.category === cat);
-const count = PRODUCTS.filter(p => p.category === cat).length;
-return `
-<a class="category" href="shop.html?
-category=${encodeURIComponent(cat)}" style="--h:${sample.hue}">
-<span class="category-name">${cat}</span>
-<span class="category-count">${count} items</span>
-</a>`;
-}).join("");
+  const featuredGrid = document.getElementById("featured-grid");
+  if (featuredGrid) {
+    featuredGrid.innerHTML = PRODUCTS.filter(product => product.featured)
+      .slice(0, 4).map(productCard).join("");
+  }
+
+  const categoryGrid = document.getElementById("category-grid");
+  if (categoryGrid) {
+    const groups = [
+      { name: "All Food", type: "Food", description: "Ghanaian meals, rice, noodles and more", image: "Ghanaian Jollof.jpeg" },
+      { name: "All Drinks", type: "Drink", description: "Fresh juices, smoothies and local drinks", image: "Mango smoothie.jpeg" }
+    ];
+    categoryGrid.innerHTML = groups.map(group => {
+      const count = PRODUCTS.filter(product => product.type === group.type).length;
+      return `<a class="category category-photo" href="kitchen.html?type=${group.type}" style="--category-image:url('${group.image}')">
+        <span class="category-name">${group.name}</span>
+        <span class="category-count">${count} items · ${group.description}</span>
+      </a>`;
+    }).join("");
+  }
 });
